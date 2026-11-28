@@ -1,11 +1,21 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { Student } from './student/student';
+import { SharedButton } from './shared-button/shared-button';
 
 @Component({
-  imports: [],
   selector: 'app-root',
-  styleUrl: './app.css',
+  imports: [Student,SharedButton],
   templateUrl: './app.html',
+  styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('day12-demo');
+
+
+showStudent = true;
+
+toggleStudent(): void {
+  this.showStudent = !this.showStudent;
+}
+
+
 }

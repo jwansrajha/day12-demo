@@ -1,0 +1,57 @@
+
+<div class="student-card">
+
+  <div class="card-header">
+    <div class="avatar">🎓</div>
+
+    <div>
+      <h2>Student Information</h2>
+      <p class="subtitle">Personal Academic Profile</p>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <span class="label">STUDENT NAME</span>
+    <p>{{ studentName }}</p>
+  </div>
+
+  <div class="info-box">
+    <span class="label">MAJOR</span>
+    <p>{{ major }}</p>
+  </div>
+
+  <div class="grade-header">
+    <span class="label">CURRENT GRADE</span>
+    <span class="grade-number">{{ grade }} / 100</span>
+  </div>
+
+  <div class="progress-bar">
+    <div class="progress-fill"
+         [style.width.%]="grade">
+    </div>
+  </div>
+
+
+<div class="buttons">
+
+  <app-shared-button
+    backgroundColor="#eae1f8"
+    textColor="#6d4ba8"
+    [disabled]="isDisabled"
+  >
+    Save Student
+  </app-shared-button>
+
+  <app-shared-button
+    backgroundColor="#9066db"
+    textColor="#ffffff"
+    [disabled]="grade >= 100"
+    (pressed)="increaseGrade()"
+  >
+    Increase Grade +
+  </app-shared-button>
+
+</div>
+
+
+</div>
